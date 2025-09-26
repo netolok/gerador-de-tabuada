@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Tabuada</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      transition: background 0.5s, color 0.5s;
+      background: #f4f4f9;
+      color: #333;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+      text-align: center;
+      width: 350px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #2e8b57;
+    }
+
+    input {
+      padding: 10px;
+      width: 120px;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #2e8b57;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #256d46;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      padding: 15px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      text-align: left;
+      min-height: 200px;
+      font-size: 16px;
+      background: #fafafa;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    /* Tema escuro */
+    .dark {
+      background: #222;
+      color: #eee;
+    }
+
+    .dark .container {
+      background: #333;
+      color: #eee;
+    }
+
+    .dark #resultado {
+      background: #444;
+      border-color: #666;
+      color: #eee;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Gerador de Tabuada</h2>
+    <p>Digite um número e gere a tabuada.</p>
+    <input type="number" id="numero" placeholder="Digite um número">
+    <button onclick="gerarTabuada()">Gerar</button>
+    <br>
+    <button onclick="mudarFundo()">Mudar Fundo</button>
+    <div id="resultado">
+      <p style="color: gray;">A tabuada aparecerá aqui...</p>
+    </div>
+    <footer>
+      Desenvolvido em <b>Algoritmos e Linguagens de Programação</b>
+    </footer>
+  </div>
+
+  <script>
+    function gerarTabuada() {
+      let numero = document.getElementById("numero").value;
+      let resultado = document.getElementById("resultado");
+      resultado.innerHTML = "";
+
+      if (numero === "") {
+        resultado.innerHTML = "<p style='color: gray;'>Por favor, digite um número.</p>";
+        return;
+      }
+
+      let lista = "";
+      for (let i = 1; i <= 10; i++) {
+        lista += `${numero} x ${i} = ${numero * i}<br>`;
+      }
+      resultado.innerHTML = lista;
+    }
+
+    function mudarFundo() {
+      document.body.classList.toggle("dark");
+    }
+  </script>
+</body>
+</html>
